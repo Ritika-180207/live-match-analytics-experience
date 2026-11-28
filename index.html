@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Live Match Analytics</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top"><div class="w">
+  <div class="sb">
+    <div class="team ta" id="n0"></div>
+    <div class="mid"><div class="score" id="score">0 – 0</div><div class="clock" id="clock">0’</div></div>
+    <div class="team tb r" id="n1"></div>
+  </div>
+  <div class="line"><div class="fill" id="fill"></div><div id="marks"></div></div>
+</div></header>
+
+<div class="w"><main>
+  <div class="ctl">
+    <button id="pp">Pause</button>
+    <button data-s="1">1x</button><button data-s="3">3x</button><button data-s="8">8x</button>
+    <span class="gap"></span>
+    <button id="rs">Restart match</button>
+  </div>
+
+  <div class="left">
+    <section class="card"><h2>Match stats</h2><div id="stats"></div></section>
+
+    <section class="card">
+      <h2>Chances created (xG)</h2>
+      <canvas id="cv" aria-label="Expected goals analysis chart"></canvas>
+      <div class="key">
+        <span><s style="background:var(--a)"></s><b id="k0"></b></span>
+        <span><s style="background:var(--b)"></s><b id="k1"></b></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Squads</h2>
+      <div id="squads" class="squads"></div>
+    </section>
+
+    <section class="card">
+      <h2>Score at minute</h2>
+      <label for="scoreMinute">Match minute: <span id="selectedMinute">0</span>’</label>
+      <input id="scoreMinute" type="range" min="0" max="0" value="0">
+      <div class="score-at-minute">
+        <div><span id="scoreTeam0">Blue Falcons</span><strong id="scoreValue0">0</strong></div>
+        <span class="score-separator">–</span>
+        <div><span id="scoreTeam1">Red Wolves</span><strong id="scoreValue1">0</strong></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card"><h2>Play-by-play</h2>
+    <div class="chips" id="chips">
+      <button data-f="all">All</button><button data-f="goals">Goals</button><button data-f="cards">Cards</button><button data-f="chances">Chances</button>
+    </div>
+    <ul id="tl" aria-live="off"></ul>
+  </section>
+</main></div>
+
+<script src="./config.js"></script>
+<script src="./engine.js"></script>
+<script src="./timeline.js"></script>
+<script src="./ui.js"></script>
+<script src="./main.js"></script>
+</body>
+</html>
