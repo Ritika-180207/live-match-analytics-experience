@@ -10,4 +10,4 @@ const ICON={goal:'Goal',yellow:'Yellow',red:'Red',save:'Save',miss:'Miss',whistl
 const GROUP={goal:'goals',yellow:'cards',red:'cards',save:'chances',miss:'chances'};
 const ROWS=[['Possession','p','%'],['Shots','sh'],['Shots on target','sot'],['Corners','co'],['Fouls','fo'],['Yellow cards','yc']];
 let S,tm,speed=3,filter='all',run=true;
-const pick=a=>a[Math.random()*a.length|0];      // config js
+const pick=a=>a[Math.random()*a.length|0];      
